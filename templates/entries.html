@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/entr.css') }}">
+<title>Iny Tracker</title>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <!-- Title -->
+    <h1 class="title">Iny Tracker &#128151;</h1>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('carb_calc') }}">Carb Calculator</a></li>
+            <li><a href="signup.html" id="sub">Sign Up</a></li>
+        </ul>
+    </nav>
+
+    <!-- Greeting -->
+    <h2 class="greeting">Hello, User &#x1F601;</h2>
+
+    <!-- Entries Section -->
+    <div class="main">
+        <div class="scroll-container">
+            {% if tasks|length < 1 %}
+                <p>No entries found. Enter one below!</p>
+            {% else %}
+                <table>
+                    <tr>
+                        <th>Entries</th>
+                        <th>Added</th>
+                        <th>Actions</th>
+                    </tr>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.content }}</td>
+                        <td>{{ task.date_created }}</td>
+                        <td>
+                            <a href="{{ url_for('delete', id=task.id) }}">Delete</a><br>
+                            <a href="{{ url_for('update', id=task.id) }}">Update</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+
+            <!-- Form -->
+            <form action="/" method="POST" class="entry-form">
+                <input type="text" name="content" id="content" placeholder="Enter new entry">
+                <input type="submit" value="Enter">
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/entr.css') }}">
+<title>Iny Tracker</title>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+
+    <!-- Title -->
+    <h1 class="title">Carb calculator &#128151;</h1>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('entries') }}">Entries</a></li>
+            <li><a href="signup.html" id="sub">Sign Up</a></li>
+        </ul>
+    </nav>
+
+    <!-- Greeting -->
+    <h2 class="greeting">Hello, User &#x1F601;</h2>
+
+    <!-- Entries Section -->
+    <div class="main">
+        <div class="scroll-container">
+            {% if tasks|length < 1 %}
+                <p>No entries found. Enter one below!</p>
+            {% else %}
+                <table>
+                    <tr>
+                        <th>Entries</th>
+                        <th>Added</th>
+                        <th>Actions</th>
+                    </tr>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.content }}</td>
+                        <td>{{ task.date_created }}</td>
+                        <td>
+                            <a href="/delete/{{ task.id }}">Delete</a><br>
+                            <a href="/update/{{ task.id }}">Update</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+
+            <!-- Form -->
+        <form method="POST">
+        <label>Enter your carb ratio (1:X):</label>
+        <input type="number" step="0.1" name="carb_ratio" required><br><br>
+
+        <label>Enter carb values of foods (you can add multiple):</label><br>
+        <input type="number" step="0.1" name="food_carbs" required><br>
+        <input type="number" step="0.1" name="food_carbs"><br>
+        <input type="number" step="0.1" name="food_carbs"><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result %}
+        {% if result.error %}
+            <p style="color:red;">Error: {{ result.error }}</p>
+        {% else %}
+            <h3>Results:</h3>
+            <p><b>Insulin to take: {{ result.insulin }} units</b></p>
+        {% endif %}
+    {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

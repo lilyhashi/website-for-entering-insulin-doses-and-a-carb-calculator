@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title> iny tracker </title>
+{% endblock %}
+
+{% block body %}
+<div class="content">
+<h1 style="text-align: center">Iny Tracker &#128151;</h1>
+<h2>hello, User &#x1F601;</h2>
+
+<nav>
+
+        <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('carb_calc') }}">Carb calculator</a></li>
+        <li><a href="{{ url_for('entries') }}">Entries</a></li>
+        
+        <li><a href="signup.html" id="sub">Sign Up</a></li>
+        </ul>
+    </nav>
+    <div class="main_content">
+        
+        <div class="center">
+            <h5> Welcome to Iny tracker<br> here you can enter your doses with time and date to keep track!
+            </h5>
+        </div>
+
+
+    <div class="gradient"></div>
+</div>
+{% endblock %}
